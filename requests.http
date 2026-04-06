@@ -1,0 +1,71 @@
+### REST Client (VS Code) / Sample Requests
+
+@baseUrl = http://localhost:5000/api
+@token = YOUR_JWT_TOKEN_HERE
+
+###
+# 1. Register a new user
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Jane Doe",
+  "email": "jane@example.com",
+  "password": "password123"
+}
+
+###
+# 2. Login to get token
+# (Copy the token from response and update @token variable)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "jane@example.com",
+  "password": "password123"
+}
+
+###
+# 3. Get User Profile
+GET {{baseUrl}}/auth/profile
+Authorization: Bearer {{token}}
+
+###
+# 4. Create a Task
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Complete Backend API",
+  "description": "Build an express app with auth and CRUD tasks",
+  "status": "pending",
+  "dueDate": "2026-05-01T00:00:00Z"
+}
+
+###
+# 5. List Tasks (Pagination & Filtering)
+GET {{baseUrl}}/tasks?page=1&limit=5&status=pending
+Authorization: Bearer {{token}}
+
+
+###
+# 6. Read a Single Task
+# (Replace with valid task ID)
+GET {{baseUrl}}/tasks/REPLACE_WITH_TASK_ID
+Authorization: Bearer {{token}}
+
+###
+# 7. Update a Task
+PUT {{baseUrl}}/tasks/REPLACE_WITH_TASK_ID
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "status": "completed"
+}
+
+###
+# 8. Delete a Task
+DELETE {{baseUrl}}/tasks/REPLACE_WITH_TASK_ID
+Authorization: Bearer {{token}}
